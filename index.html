@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOTIONLOGOLESS — Player Scene Packs</title>
+<style>
+:root{--bg:#0b0b0f;--panel:#15151c;--panel2:#1e1e28;--text:#f6f6fa;--muted:#a6a6b2;--line:#30303b;--lime:#b8ff5a;--purple:#b99cff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#25203a 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{max-width:1120px;margin:auto;padding:22px 22px 12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-weight:950;letter-spacing:-1.3px;font-size:clamp(19px,4vw,27px)}.logo span{color:var(--lime)}
+nav{display:flex;gap:8px;flex-wrap:wrap}button,.navbtn{border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:10px 15px;border-radius:12px;font-weight:750;cursor:pointer;text-decoration:none}
+button:hover,.navbtn:hover{border-color:var(--lime)}.active{background:var(--lime);color:#10120b;border-color:var(--lime)}
+main{max-width:1120px;margin:auto;padding:18px 22px 70px}
+.hero{border:1px solid var(--line);border-radius:25px;padding:clamp(24px,6vw,58px);background:linear-gradient(120deg,#191922,#12121a 65%,#29203b);overflow:hidden;position:relative}
+.kicker{color:var(--lime);font-size:12px;font-weight:900;letter-spacing:2px}.hero h1{font-size:clamp(36px,7vw,70px);line-height:.98;letter-spacing:-3px;max-width:720px;margin:14px 0}.hero p{color:var(--muted);max-width:540px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.hero .shape{position:absolute;right:-30px;bottom:-80px;width:270px;height:270px;border:35px solid #b99cff22;border-radius:50%}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:34px 0 15px}.sectionhead h2{margin:0;font-size:27px;letter-spacing:-1px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;min-height:170px;display:flex;flex-direction:column;gap:10px}.cardtop{display:flex;justify-content:space-between;align-items:center;gap:8px}.tag{font-size:11px;font-weight:900;letter-spacing:1px;border-radius:99px;padding:5px 9px;background:#b8ff5a18;color:var(--lime)}.tag.premium{background:#b99cff1c;color:var(--purple)}.card h3{font-size:19px;margin:4px 0 0}.card p{font-size:13px;color:var(--muted);margin:0}.card .bottom{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:900}.small{font-size:12px;color:var(--muted)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filters button{font-size:13px}.empty{padding:30px;text-align:center;border:1px dashed var(--line);border-radius:16px;color:var(--muted)}
+.admin{margin-top:40px;background:#121219;border:1px solid var(--line);border-radius:20px;padding:20px}.admin h2{margin:0 0 5px}.admin p{color:var(--muted);font-size:13px;margin-top:0}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}input,select,textarea{width:100%;background:#0d0d13;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px;font:inherit}label{display:grid;gap:6px;color:var(--muted);font-size:12px;font-weight:750}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}.notice{border-left:3px solid var(--purple);padding:10px 13px;background:#b99cff0d;color:#c9c5d5;font-size:12px;margin-top:15px}
+footer{border-top:1px solid var(--line);color:var(--muted);text-align:center;padding:24px;font-size:12px}
+@media(max-width:600px){header{align-items:flex-start;flex-direction:column}.hero h1{letter-spacing:-1.8px}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MOTION<span>LOGOLESS</span></div>
+  <nav><button class="active" data-view="home">HOME</button><button data-view="free">FREE PACKS</button><button data-view="premium">PREMIUM</button></nav>
+</header>
+<main>
+  <section class="hero" id="hero">
+    <div class="shape"></div><div class="kicker">PLAYER SCENES • EDITOR RESOURCES</div>
+    <h1>YOUR NEXT EDIT<br>STARTS HERE.</h1>
+    <p>Find player footage collections for your next NFL, NBA and college sports edit. Browse free packs or check out special collections.</p>
+    <div class="actions"><button class="active" data-view="free">BROWSE FREE PACKS</button><button data-view="premium">VIEW PREMIUM PACKS</button></div>
+  </section>
+  <div class="sectionhead"><div><h2 id="listTitle">Latest packs</h2><p id="listSubtitle">Fresh player scene collections</p></div><span class="small" id="packCount"></span></div>
+  <div class="filters" id="filters">
+    <button class="active" data-sport="all">ALL SPORTS</button><button data-sport="NFL">NFL</button><button data-sport="NBA">NBA</button><button data-sport="CFB">COLLEGE FOOTBALL</button><button data-sport="CBB">COLLEGE BASKETBALL</button>
+  </div>
+  <section class="cards" id="packs"></section>
+  <section class="admin">
+    <h2>Pack manager</h2>
+    <p>Add pack listings to this website preview. Add a real download URL for each pack when you have uploaded the files to a file host.</p>
+    <form id="addForm">
+      <div class="formgrid">
+        <label>Pack / player name<input id="packName" placeholder="e.g. DK METCALF" required maxlength="50"></label>
+        <label>Sport<select id="sport"><option>NFL</option><option>NBA</option><option>CFB</option><option>CBB</option><option>OTHER</option></select></label>
+        <label>Pack type<select id="type"><option value="free">Free</option><option value="premium">Premium — $5</option></select></label>
+        <label>Download URL<input id="download" type="url" placeholder="https://... (optional)"></label>
+      </div>
+      <label style="margin-top:10px">Description<input id="description" placeholder="Player footage collection"></label>
+      <div class="admin-actions"><button class="active" type="submit">＋ ADD PACK</button><button type="button" id="reset">RESET LOCAL PACKS</button></div>
+    </form>
+    <div class="notice">This pack manager saves listings in this browser only. To make additions visible to everyone, connect a shared database or website CMS. Premium checkout is not connected yet. Have a parent help with domain ownership and payment setup.</div>
+  </section>
+</main>
+<footer>MOTIONLOGOLESS © 2026 · Made for editors</footer>
+<script>
+const starter=[
+ {name:"JAMO",sport:"NFL",type:"free",description:"Player footage collection",download:""},
+ {name:"DK METCALF",sport:"NFL",type:"free",description:"Player footage collection",download:""},
+ {name:"ANTHONY EDWARDS",sport:"NBA",type:"premium",description:"Player footage collection",download:""},
+ {name:"COLLEGE FOOTBALL",sport:"CFB",type:"free",description:"College player scenes",download:""},
+ {name:"NBA COLLECTION",sport:"NBA",type:"premium",description:"Basketball player scenes",download:""}
+];
+let packs;try{packs=JSON.parse(localStorage.getItem("ml_packs"))||starter}catch(e){packs=starter}
+let view="home",sportFilter="all";
+const el=id=>document.getElementById(id);
+function save(){localStorage.setItem("ml_packs",JSON.stringify(packs))}
+function render(){
+ const shown=packs.filter(p=>(view==="home"||p.type===view)&&(sportFilter==="all"||p.sport===sportFilter));
+ el("listTitle").textContent=view==="free"?"Free scene packs":view==="premium"?"Premium scene packs":"Latest packs";
+ el("listSubtitle").textContent=view==="premium"?"Special collections · $5 one time":view==="free"?"Free player footage collections":"Player scenes for your next edit";
+ el("packCount").textContent=shown.length+" PACK"+(shown.length===1?"":"S");
+ el("packs").innerHTML=shown.length?shown.map((p,i)=>`<article class="card"><div class="cardtop"><span class="tag ${p.type==="premium"?"premium":""}">${p.type==="premium"?"PREMIUM":"FREE"}</span><span class="small">${safe(p.sport)}</span></div><h3>${safe(p.name)}</h3><p>${safe(p.description||"Player scene collection")}</p><div class="bottom"><span class="price">${p.type==="premium"?"$5 one time":"FREE"}</span>${p.download?`<a class="navbtn" href="${safeAttr(p.download)}" target="_blank" rel="noopener">GET PACK ↗</a>`:`<span class="small">Coming soon</span>`}</div></article>`).join(""):`<div class="empty">No packs here yet. Add one below.</div>`;
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===view));
+ document.querySelectorAll("[data-sport]").forEach(b=>b.classList.toggle("active",b.dataset.sport===sportFilter));
+}
+function safe(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function safeAttr(s){return safe(s)}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{view=b.dataset.view;sportFilter="all";render();window.scrollTo({top:0,behavior:"smooth"})}));
+document.querySelectorAll("[data-sport]").forEach(b=>b.addEventListener("click",()=>{sportFilter=b.dataset.sport;render()}));
+el("addForm").addEventListener("submit",e=>{e.preventDefault();packs.unshift({name:el("packName").value.trim(),sport:el("sport").value,type:el("type").value,download:el("download").value.trim(),description:el("description").value.trim()||"Player scene collection"});save();view=el("type").value;sportFilter="all";el("addForm").reset();render();});
+el("reset").addEventListener("click",()=>{if(confirm("Reset pack listings in this browser to the starter packs?")){packs=starter;save();render()}});
+render();
+</script>
+</body></html>
